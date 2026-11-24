@@ -136,6 +136,31 @@ Lieferanfrage per Mail, KI fragt SAP ab, Antwort liegt als Entwurf in Outlook.
 
 Nur Mails von `DEMO_SENDER` werden gelesen, alle anderen bleiben unberührt. Nur lesende SAP-Abfragen.
 
+## Gelistet und kombinierbar
+
+Gelistet im Community-Katalog [SAP AI MCP Servers](https://github.com/marianfoo/sap-ai-mcp-servers) unter *OData, Gateway & Graph*.
+
+Der Server deckt die Geschäftsdaten-Seite ab (Aufträge, Lieferstatus, Produkte). Zusammen mit diesen Open-Source-Servern von Marian Zeis entsteht ein vollständiger SAP-Arbeitsplatz im MCP-Client:
+
+| Server | Ergänzt um |
+|--------|-----------|
+| [mcp-sap-docs](https://github.com/marianfoo/mcp-sap-docs) | SAP-Dokumentation (UI5, CAP, ABAP, Cloud SDK) |
+| [mcp-sap-notes](https://github.com/marianfoo/mcp-sap-notes) | Suche in SAP Notes |
+| [abap-mcp-server](https://github.com/marianfoo/abap-mcp-server) | ABAP/RAP-Suche, Feature-Matrix, Linting |
+| [sap-mcp-servers](https://github.com/marianfoo/sap-mcp-servers) | SAP API Business Hub, Road Map Explorer |
+| [sap-api-policy-skill](https://github.com/marianfoo/sap-api-policy-skill) | Prüfung von KI-Anbindungen gegen die SAP API Policy |
+
+Beispiel für Claude Desktop mit Doku-Server und diesem Server:
+
+```json
+{
+  "mcpServers": {
+    "sap-mail-agent": { "command": "python", "args": ["<Pfad zum Repo>\mcp_server.py"] },
+    "sap-docs": { "type": "http", "url": "https://mcp-sap-docs.marianzeis.de/mcp" }
+  }
+}
+```
+
 ## Autor und Lizenz
 
 Entwickelt von Erwin Schäberle, [Schäberle Digital](https://www.schaeberle-digital.de): KI-Anbindung an SAP und andere ERP-Systeme über MCP-Server.
