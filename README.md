@@ -156,7 +156,7 @@ Beispiel für Claude Desktop mit Doku-Server und diesem Server:
 {
   "mcpServers": {
     "sap-mail-agent": { "command": "python", "args": ["<Pfad zum Repo>\mcp_server.py"] },
-    "sap-docs": { "type": "http", "url": "https://mcp-sap-docs.marianzeis.de/mcp" }
+    "sap-docs": { "command": "npx", "args": ["-y", "mcp-remote", "https://mcp-sap-docs.marianzeis.de/mcp"] }
   }
 }
 ```
