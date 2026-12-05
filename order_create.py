@@ -109,7 +109,7 @@ def _resolve_customer(session, customer_name):
             "Kein Business Partner mit Namen '{0}' gefunden.".format(customer_name)
         )
 
-    # Bevorzugt die Kundenrolle '01'; sonst den ersten Treffer nehmen.
+    # Nur Kundenrolle '01'; bei mehreren Treffern abbrechen statt raten.
     customers = [p for p in partners if p.get("BusinessPartnerRole") == CUSTOMER_ROLE]
     if not customers:
         # Kein Sold-To gefunden - der Name existiert nur in anderer Rolle.
@@ -119,6 +119,17 @@ def _resolve_customer(session, customer_name):
                 customer_name,
                 CUSTOMER_ROLE,
                 ", ".join(sorted({p.get("BusinessPartnerRole") for p in partners})),
+            )
+        )
+
+    exact = [p for p in customers if (p.get("CompanyName") or "").lower() == customer_name.lower()]
+    if len(exact) == 1:
+        customers = exact
+    if len(customers) > 1:
+        names = ", ".join(sorted({p.get("CompanyName") for p in customers})[:10])
+        raise ValueError(
+            "Kundenname '{0}' ist mehrdeutig ({1} Treffer: {2}). Bitte genauer angeben.".format(
+                customer_name, len(customers), names
             )
         )
 
