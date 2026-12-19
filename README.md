@@ -11,6 +11,8 @@ Zusätzlich stellt ein MCP-Server dieselben SAP-Abfragen als Tools für Claude D
 
 Getestet gegen das SAP-Demo-Service `GWSAMPLE_BASIC` (SAP ABAP Platform Trial). Keine Kundendaten.
 
+Hintergrund und Erfahrungen dazu im SAP-Community-Beitrag [Connecting Claude to SAP Gateway with a MCP server](https://community.sap.com/t5/technology-blog-posts-by-members/connecting-claude-to-sap-gateway-with-a-mcp-server/ba-p/14545180).
+
 ## Konfiguration
 
 `.env.example` nach `.env` kopieren und ausfüllen. Zugangsdaten stehen nur dort, nie im Code.
