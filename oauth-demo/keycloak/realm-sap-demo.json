@@ -1,0 +1,73 @@
+{
+  "realm": "sap-demo",
+  "enabled": true,
+  "sslRequired": "none",
+  "roles": {
+    "realm": [
+      { "name": "sap_read", "description": "SAP Daten lesen" },
+      { "name": "sap_write", "description": "SAP Daten anlegen" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "mcp-demo-client",
+      "name": "MCP Demo Client",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:*",
+        "http://127.0.0.1:*"
+      ],
+      "webOrigins": [ "+" ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [ "web-origins", "acr", "profile", "roles", "email" ],
+      "optionalClientScopes": [ "address", "phone", "offline_access", "microprofile-jwt" ],
+      "protocolMappers": [
+        {
+          "name": "sap-mcp-server-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "sap-mcp-server",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "anna.lesen",
+      "enabled": true,
+      "email": "anna.lesen@example.com",
+      "emailVerified": true,
+      "firstName": "Anna",
+      "lastName": "Lesen",
+      "credentials": [
+        { "type": "password", "value": "demo-anna-2026", "temporary": false }
+      ],
+      "realmRoles": [ "sap_read" ]
+    },
+    {
+      "username": "ben.vertrieb",
+      "enabled": true,
+      "email": "ben.vertrieb@example.com",
+      "emailVerified": true,
+      "firstName": "Ben",
+      "lastName": "Vertrieb",
+      "credentials": [
+        { "type": "password", "value": "demo-ben-2026", "temporary": false }
+      ],
+      "realmRoles": [ "sap_read", "sap_write" ]
+    }
+  ]
+}

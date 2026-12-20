@@ -168,3 +168,7 @@ Beispiel für Claude Desktop mit Doku-Server und diesem Server:
 Entwickelt von Erwin Schäberle, [Schäberle Digital](https://www.schaeberle-digital.de): KI-Anbindung an SAP und andere ERP-Systeme über MCP-Server.
 
 Lizenz: MIT, siehe [LICENSE](LICENSE).
+
+## OAuth-Demo
+
+Eine Demo mit Keycloak, rollenbasierter Tool-Freigabe und SAP Sandbox liegt in [oauth-demo/README.md](oauth-demo/README.md).
