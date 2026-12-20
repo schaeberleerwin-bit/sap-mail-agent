@@ -2,6 +2,23 @@
 
 MCP-Server, der SAP-Daten nur liest. Er sendet ausschließlich HTTP GET an OData-v2-Services. Es gibt bewusst kein Tool zum Anlegen oder Ändern.
 
+## Voraussetzungen
+
+Für Mock und Sandbox braucht es kein eigenes SAP. Für den Sandbox-Weg genügt ein kostenloser Account auf https://api.sap.com.
+
+Für ein eigenes System:
+
+- **SAP S/4HANA** (Cloud oder On-Premise). SAP ECC wird nicht unterstützt, weil die genutzten APIs dort fehlen. On-Premise ab Release 1909 empfohlen, ältere Releases sind ungetestet. Getestet ist der Server gegen die SAP-Sandbox (S/4HANA Cloud).
+- **Aktivierte OData-v2-Services** (Transaktion `/IWFND/MAINT_SERVICE`): `API_SALES_ORDER_SRV`, `API_BUSINESS_PARTNER`, `API_PRODUCT_SRV`.
+- **Gateway per HTTPS erreichbar** von dem Rechner, auf dem der Server läuft.
+- **Technischer User mit Leserechten**: `S_SERVICE` für die drei Services plus Anzeigeberechtigungen für Verkaufsbelege, Geschäftspartner und Material. Die genauen Berechtigungsobjekte legt die SAP-Basis fest.
+- **Anmeldung per Basic Auth** (User und Passwort). OAuth/SSO wird nicht unterstützt.
+
+Auf dem Rechner:
+
+- Plugin-Weg: nur [uv](https://docs.astral.sh/uv/), uv holt ein passendes Python selbst.
+- Manueller Weg: **Python 3.10 oder neuer**.
+
 ## Start
 
 Installation für Claude Desktop und den manuellen Weg: `pip install -r requirements.txt`. Beim Plugin-Weg genügt uv (siehe Einbindung).
