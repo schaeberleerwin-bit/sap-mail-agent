@@ -13,6 +13,16 @@ Getestet gegen das SAP-Demo-Service `GWSAMPLE_BASIC` (SAP ABAP Platform Trial). 
 
 Hintergrund und Erfahrungen dazu im SAP-Community-Beitrag [Connecting Claude to SAP Gateway with a MCP server](https://community.sap.com/t5/technology-blog-posts-by-members/connecting-claude-to-sap-gateway-with-a-mcp-server/ba-p/14545180).
 
+## Kostenlose Read-only-Version für S/4HANA
+
+Wer SAP direkt in Claude ausprobieren möchte, ohne eigenes Demo-System: Im Ordner [`sap-readonly/`](sap-readonly/) liegt ein eigenständiger MCP-Server, der nur liest (Kundenaufträge, Geschäftspartner, Materialien). Er läuft mit Beispieldaten, gegen die kostenlose SAP-Sandbox oder gegen das eigene S/4HANA. Schreibende Zugriffe gibt es dort bewusst nicht.
+
+Installation als Claude-Code-Plugin:
+
+```
+/plugin install sap-readonly --marketplace schaeberleerwin-bit/sap-mail-agent
+```
+
 ## Konfiguration
 
 `.env.example` nach `.env` kopieren und ausfüllen. Zugangsdaten stehen nur dort, nie im Code.
