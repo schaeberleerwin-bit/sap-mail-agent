@@ -32,10 +32,18 @@ def _load_env_file() -> None:
 _load_env_file()
 
 SANDBOX_BASE_URL = "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap"
-BASE_URL = os.environ.get("SAP_BASE_URL", "").strip().rstrip("/")
-SANDBOX_API_KEY = os.environ.get("SAP_SANDBOX_API_KEY", "").strip()
-SAP_USER = os.environ.get("SAP_USER", "")
-SAP_PASSWORD = os.environ.get("SAP_PASSWORD", "")
+
+
+def _env(name: str) -> str:
+    """Liefert die Umgebungsvariable, leer bei fehlendem Wert oder nicht ersetztem Platzhalter ('${...}')."""
+    value = os.environ.get(name, "").strip()
+    return "" if value.startswith("${") else value
+
+
+BASE_URL = _env("SAP_BASE_URL").rstrip("/")
+SANDBOX_API_KEY = _env("SAP_SANDBOX_API_KEY")
+SAP_USER = _env("SAP_USER")
+SAP_PASSWORD = _env("SAP_PASSWORD")
 VERIFY_TLS = os.environ.get("SAP_VERIFY_TLS", "true").strip().lower() not in ("0", "false", "no")
 
 if BASE_URL:

@@ -4,7 +4,7 @@ MCP-Server, der SAP-Daten nur liest. Er sendet ausschließlich HTTP GET an OData
 
 ## Start
 
-Installation: `pip install -r requirements.txt`
+Installation für Claude Desktop und den manuellen Weg: `pip install -r requirements.txt`. Beim Plugin-Weg genügt uv (siehe Einbindung).
 
 Das Backend wird über Umgebungsvariablen gewählt (oder über eine `.env` in diesem Ordner, Vorlage: `.env.example`):
 
@@ -36,7 +36,9 @@ Claude Code, Option 1 (Plugin):
 /plugin install sap-readonly --marketplace schaeberleerwin-bit/sap-mail-agent
 ```
 
-Voraussetzung: Python mit `mcp` und `requests` ist installiert (`pip install -r requirements.txt`).
+Voraussetzung ist nur [uv](https://docs.astral.sh/uv/). Installation zum Beispiel mit `winget install astral-sh.uv` (Windows) bzw. `curl -LsSf https://astral.sh/uv/install.sh | sh` (macOS/Linux). Die Python-Pakete `mcp` und `requests` holt uv selbst.
+
+Beim Aktivieren fragt Claude Code optional nach dem Sandbox-Key. Leer lassen bedeutet Beispieldaten. Später lässt sich der Key ändern über `/plugin` oder mit `claude plugin configure sap-readonly@schaeberle-digital`.
 
 Claude Code, Option 2 (manuell):
 

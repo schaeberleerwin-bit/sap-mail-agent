@@ -1,9 +1,19 @@
 {
   "name": "sap-readonly",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read-only MCP-Server für SAP: Kundenaufträge, Geschäftspartner und Produkte lesen.",
   "author": {
     "name": "Erwin Schaeberle"
   },
-  "homepage": "https://schaeberle-digital.de"
+  "homepage": "https://schaeberle-digital.de",
+  "userConfig": {
+    "sap_sandbox_api_key": {
+      "type": "string",
+      "title": "SAP Sandbox API Key (optional)",
+      "description": "Kostenloser API Key von api.sap.com (Login, dann 'Show API Key'). Leer lassen fuer Beispieldaten.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
+  }
 }
