@@ -63,4 +63,10 @@ The SAP Sandbox knows no users and is accessed with an API key. For that reason 
 npx @modelcontextprotocol/inspector
 ```
 
-Enter the URL `http://127.0.0.1:8000/mcp` and pass a token in the Authorization header as `Bearer <token>`. The password grant in `demo_client.py` (function `get_token`) provides a token.
+1. Keycloak and the server must be running (see Quick start).
+2. In the Inspector (tested with v2.20) choose Add Servers, Add manually: transport `streamable-http`, URL `http://127.0.0.1:8000/mcp`.
+3. Open the server's Settings, section OAuth Settings, and enter the Client ID `mcp-demo-client` (no client secret, it is a public client). The redirect URI shown there (`http://localhost:6274/oauth/callback`) is already allowed in the realm.
+4. Connect: the Inspector finds Keycloak via the server's protected resource metadata and opens the Keycloak login page. Sign in as `anna.lesen` or `ben.vertrieb`.
+5. Under Tools, `get_sales_orders` works for both users; `create_sales_order` is rejected for `anna.lesen`.
+
+To switch users, use Clear OAuth on the server card and sign out of Keycloak (or use a private browser window).
