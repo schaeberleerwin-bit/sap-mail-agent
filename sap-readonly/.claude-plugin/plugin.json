@@ -1,0 +1,9 @@
+{
+  "name": "sap-readonly",
+  "version": "0.1.0",
+  "description": "Read-only MCP-Server für SAP: Kundenaufträge, Geschäftspartner und Produkte lesen.",
+  "author": {
+    "name": "Erwin Schaeberle"
+  },
+  "homepage": "https://schaeberle-digital.de"
+}

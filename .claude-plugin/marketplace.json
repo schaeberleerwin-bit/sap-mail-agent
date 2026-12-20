@@ -1,0 +1,13 @@
+{
+  "name": "schaeberle-digital",
+  "owner": {
+    "name": "Erwin Schaeberle"
+  },
+  "plugins": [
+    {
+      "name": "sap-readonly",
+      "source": "./sap-readonly",
+      "description": "Read-only MCP-Server fuer SAP: Kundenauftraege, Geschaeftspartner und Produkte lesen."
+    }
+  ]
+}
